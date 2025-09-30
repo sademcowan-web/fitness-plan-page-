@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revive Fitness Plans - Premium Fitness Programs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rich-black: #0A0A0A;
+            --off-white: #F5F5F5;
+            --luxe-gold: #C5A565;
+            --light-gold: #E0C58A;
+            --deep-purple: #4A2C6C;
+            --muted-purple: #7B5AA6;
+            --sidebar-purple: #211432;
+            --error-red: #D9534F;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--rich-black);
+            color: var(--off-white);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg) 0;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--off-white);
+            letter-spacing: -1px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: var(--luxe-gold);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: var(--spacing-lg);
+            align-items: start;
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--deep-purple);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--luxe-gold);
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--off-white);
+            margin-bottom: var(--spacing-xs);
+            letter-spacing: 0.25px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--deep-purple);
+            border-radius: 4px;
+            color: var(--off-white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: rgba(245, 245, 245, 0.5);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border: 2px solid var(--luxe-gold);
+            box-shadow: 0 0 0 3px rgba(197, 165, 101, 0.2);
+        }
+
+        .form-input.error {
+            border-color: var(--error-red);
+        }
+
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.75rem;
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+
+        .form-input.error + .error-message {
+            display: block;
+        }
+
+        .dropdown-wrapper {
+            position: relative;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A565' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        .form-select option {
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+
+        .payment-sidebar {
+            background: var(--sidebar-purple);
+            border: 1px solid var(--deep-purple);
+            border-left: 3px solid var(--luxe-gold);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            position: sticky;
+            top: var(--spacing-md);
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--luxe-gold);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .payment-step {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-sm);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            border-left: 3px solid var(--luxe-gold);
+        }
+
+        .step-header {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--luxe-gold);
+            margin-bottom: var(--spacing-xs);
+            letter-spacing: 0.5px;
+        }
+
+        .step-content {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .highlight-number {
+            color: var(--luxe-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .order-section {
+            margin-top: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .instruction-text {
+            background: var(--deep-purple);
+            padding: var(--spacing-sm);
+            border-radius: 6px;
+            margin-bottom: var(--spacing-md);
+            font-weight: 500;
+            border-left: 3px solid var(--luxe-gold);
+        }
+
+        .order-btn {
+            background: var(--luxe-gold);
+            color: var(--rich-black);
+            border: none;
+            padding: 16px 32px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .order-btn:hover:not(:disabled) {
+            background: var(--light-gold);
+            transform: scale(1.03);
+        }
+
+        .order-btn:active {
+            transform: scale(0.98);
+        }
+
+        .order-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            background: var(--deep-purple);
+            border: 2px solid var(--luxe-gold);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--luxe-gold);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .success-content {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .success-steps {
+            background: var(--rich-black);
+            padding: var(--spacing-md);
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        /* Price Display Section */
+        .price-display {
+            background: linear-gradient(135deg, var(--luxe-gold), var(--light-gold));
+            color: var(--rich-black);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            margin-top: var(--spacing-lg);
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            border: 2px solid var(--luxe-gold);
+            box-shadow: 0 4px 20px rgba(197, 165, 101, 0.3);
+        }
+
+        .price-display.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .price-display h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--rich-black);
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--rich-black);
+            margin: var(--spacing-sm) 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .price-subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .selected-plan-name {
+            background: rgba(0,0,0,0.1);
+            padding: var(--spacing-sm);
+            border-radius: 6px;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1023px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .payment-sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+
+            .page-title {
+                font-size: 2.25rem;
+            }
+
+            .form-section {
+                padding: var(--spacing-md);
+            }
+
+            .payment-sidebar {
+                padding: var(--spacing-md);
+            }
+
+            .main-content {
+                gap: var(--spacing-sm);
+            }
+
+            .price-amount {
+                font-size: 2.5rem;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(10, 10, 10, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--rich-black);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1 class="page-title">Revive Fitness Plans</h1>
+            <p class="page-subtitle">Transform Your Body, Transform Your Life</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2 class="form-title">Order Your Fitness Plan</h2>
+                <form id="orderForm" action="https://formspree.io/f/mpwyqbzd" method="POST">
+                    <!-- Hidden field to redirect to thank you page -->
+                    <input type="hidden" name="_next" value="thankyou.html">
+                    
+                    <div class="form-group">
+                        <label for="firstName" class="form-label">First Name *</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName" 
+                            class="form-input" 
+                            placeholder="Enter your first name"
+                            required
+                            aria-required="true"
+                        >
+                        <div class="error-message">Please enter your first name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName" class="form-label">Last Name *</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName" 
+                            class="form-input" 
+                            placeholder="Enter your last name"
+                            required
+                            aria-required="true"
+                        >
+                        <div class="error-message">Please enter your last name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="Enter your email address"
+                            required
+                            aria-required="true"
+                        >
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fitnessplan" class="form-label">Select Your Fitness Plan *</label>
+                        <div class="dropdown-wrapper">
+                            <select 
+                                id="fitnessplan" 
+                                name="fitnessplan" 
+                                class="form-input form-select"
+                                required
+                                aria-required="true"
+                            >
+                                <option value="">Choose your fitness plan...</option>
+                                <option value="Lose belly fat and tone at home - 4 week plan - 200Le">Lose belly fat and tone at home - 4 week plan - 200Le</option>
+                                <option value="The beginners fitness Reset - 6 weeks - 200Le">The beginners fitness Reset - 6 weeks - 200Le</option>
+                                <option value="The 30 day full body sculpt - 200Le">The 30 day full body sculpt - 200Le</option>
+                                <option value="Athletic strong - 200Le">Athletic strong - 200Le</option>
+                                <option value="Pain free back and core plan - 4 weeks - 200Le">Pain free back and core plan - 4 weeks - 200Le</option>
+                                <option value="The soft life fitness plan - 15 minutes each day - 200Le">The soft life fitness plan - 15 minutes each day - 200Le</option>
+                                <option value="Couples or besties workout challenge - 30 days - 200Le">Couples or besties workout challenge - 30 days - 200Le</option>
+                            </select>
+                        </div>
+                        <div class="error-message">Please select a fitness plan</div>
+                    </div>
+
+                    <!-- Price Display Section -->
+                    <div id="priceDisplay" class="price-display">
+                        <div class="selected-plan-name" id="selectedPlanName"></div>
+                        <h3>Total Price</h3>
+                        <div class="price-amount">200Le</div>
+                        <div class="price-subtitle">One-time payment for your complete fitness plan</div>
+                    </div>
+
+                    <div class="order-section">
+                        <div class="instruction-text">
+                            <strong>Important:</strong> After filling out the form, make sure to click the "ORDER NOW" button below to complete your order submission!
+                        </div>
+                        <button type="submit" id="orderBtn" class="order-btn" disabled>
+                            Order Now
+                        </button>
+                    </div>
+                </form>
+
+                <div id="successMessage" class="success-message" aria-live="polite">
+                    <h2 class="success-title">Thank you for your payment</h2>
+                    <p class="success-content">Your order has been recorded. To complete your purchase and receive your plan, please follow these two steps:</p>
+                    <div class="success-steps">
+                        <div class="payment-step">
+                            <div class="step-header">STEP 1</div>
+                            <div class="step-content">Send payment to orange number: <span class="highlight-number">074436037</span></div>
+                        </div>
+                        <div class="payment-step">
+                            <div class="step-header">STEP 2</div>
+                            <div class="step-content">Send screenshot of receipt to <span class="highlight-number">+447948056835</span> on WhatsApp</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="payment-sidebar">
+                <h3 class="sidebar-title">Payment Instructions</h3>
+                
+                <div class="payment-step">
+                    <div class="step-header">STEP 1</div>
+                    <div class="step-content">
+                        Send payment to orange number:<br>
+                        <span class="highlight-number">074436037</span>
+                    </div>
+                </div>
+
+                <div class="payment-step">
+                    <div class="step-header">STEP 2</div>
+                    <div class="step-content">
+                        Send screenshot of receipt to<br>
+                        <span class="highlight-number">+447948056835</span><br>
+                        on WhatsApp
+                    </div>
+                </div>
+
+                <div style="background: rgba(197, 165, 101, 0.1); padding: 16px; border-radius: 6px; margin-top: 16px; border: 1px solid var(--luxe-gold);">
+                    <div style="font-weight: 600; color: var(--luxe-gold); margin-bottom: 8px;">Quick Reminder:</div>
+                    <div style="font-size: 0.875rem;">Don't forget to click "ORDER NOW" after filling out the form to complete your order!</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // Simple form validation - enable submit button when all required fields are filled
+        const form = document.getElementById('orderForm');
+        const orderBtn = document.getElementById('orderBtn');
+        const inputs = form.querySelectorAll('input[required], select[required]');
+        const fitnessSelect = document.getElementById('fitnessplan');
+        const priceDisplay = document.getElementById('priceDisplay');
+        const selectedPlanName = document.getElementById('selectedPlanName');
+        
+        function validateForm() {
+            let allValid = true;
+            
+            inputs.forEach(input => {
+                const value = input.value.trim();
+                if (input.type === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!value || !emailRegex.test(value)) {
+                        allValid = false;
+                    }
+                } else if (!value) {
+                    allValid = false;
+                }
+            });
+
+            orderBtn.disabled = !allValid;
+        }
+
+        function showPrice() {
+            const selectedValue = fitnessSelect.value;
+            if (selectedValue) {
+                // Extract plan name without the price part
+                const planName = selectedValue.replace(' - 200Le', '');
+                selectedPlanName.textContent = planName;
+                
+                // Show the price display with animation
+                priceDisplay.classList.add('show');
+                
+                // Smooth scroll to price display
+                setTimeout(() => {
+                    priceDisplay.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }, 200);
+            } else {
+                // Hide the price display
+                priceDisplay.classList.remove('show');
+            }
+        }
+
+        // Add event listeners for real-time validation
+        inputs.forEach(input => {
+            input.addEventListener('input', validateForm);
+        });
+
+        // Add event listener for fitness plan selection
+        fitnessSelect.addEventListener('change', function() {
+            validateForm();
+            showPrice();
+        });
+
+        // Initial validation
+        validateForm();
+    </script>
+</body>
+</html>
